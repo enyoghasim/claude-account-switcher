@@ -1,0 +1,7 @@
+src/**
+webview/**
+esbuild.js
+tsconfig.json
+.gitignore
+**/*.map
+.git/**

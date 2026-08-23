@@ -1,0 +1,222 @@
+:root {
+  --ring-ok: var(--vscode-charts-green, #3fb950);
+  --ring-warn: var(--vscode-charts-yellow, #d29922);
+  --ring-danger: var(--vscode-charts-red, #f85149);
+  --claude-accent: #d97757;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 8px;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0 4px;
+}
+.header-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+button:hover {
+  background: var(--vscode-button-secondaryHoverBackground);
+}
+button.primary {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+button.primary:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+button.big-action {
+  padding: 8px 14px;
+  font-weight: 600;
+}
+
+.toolbar-icon {
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.empty-state {
+  opacity: 0.75;
+  padding: 16px 4px;
+  line-height: 1.5;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card {
+  border: 1px solid var(--vscode-widget-border, var(--vscode-panel-border));
+  border-radius: 6px;
+  background: var(--vscode-sideBar-background);
+  padding: 8px 10px;
+  transition: border-color 0.15s ease;
+}
+.card.active {
+  border-color: var(--vscode-focusBorder);
+}
+.card[draggable="true"] {
+  cursor: grab;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.drag-handle {
+  opacity: 0.5;
+  cursor: grab;
+}
+.card-title {
+  font-weight: 600;
+}
+.spacer {
+  flex: 1;
+}
+.badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+}
+.badge-active {
+  background: var(--ring-ok);
+  color: #06240f;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  border-radius: 8px;
+  opacity: 0.75;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn:hover {
+  opacity: 1;
+  background: var(--vscode-toolbar-hoverBackground);
+}
+.icon-btn.danger:hover {
+  color: var(--ring-danger);
+}
+
+.rings {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 4px 2px 8px;
+}
+
+.usage-ring-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 64px;
+}
+
+.usage-ring {
+  --pct: 0;
+  --ring-color: var(--ring-ok);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ring-color) calc(var(--pct) * 1%), var(--vscode-widget-border, #3c3c3c) 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.usage-ring::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: var(--vscode-sideBar-background);
+}
+.usage-ring-value {
+  position: relative;
+  font-size: 11px;
+  font-weight: 600;
+}
+.usage-ring-label {
+  font-size: 10px;
+  opacity: 0.75;
+  text-align: center;
+}
+
+.empty-usage {
+  font-size: 12px;
+  opacity: 0.65;
+  padding: 6px 2px;
+}
+
+.error-banner {
+  font-size: 11px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  background: var(--vscode-inputValidation-warningBackground);
+  border: 1px solid var(--vscode-inputValidation-warningBorder);
+  color: var(--vscode-inputValidation-warningForeground, var(--vscode-foreground));
+}
+.error-banner.auth {
+  background: var(--vscode-inputValidation-errorBackground);
+  border-color: var(--vscode-inputValidation-errorBorder);
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+.active-note {
+  font-size: 11px;
+  opacity: 0.6;
+}

@@ -1,0 +1,106 @@
+{
+  "name": "claude-account-switcher",
+  "displayName": "Claude Account Switcher",
+  "description": "Switch between saved Claude accounts, with live usage limits.",
+  "version": "0.1.0",
+  "publisher": "enyoghasim",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/enyoghasim/claude-account-switcher.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true,
+      "description": "Account switching and CLI invocation only ever use machine-scoped settings; workspace settings cannot redirect which command is run or where credentials are read/written."
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "claudeSwitcher",
+          "title": "Claude Accounts",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "claudeSwitcher": [
+        {
+          "type": "webview",
+          "id": "claudeSwitcher.accountsView",
+          "name": "Accounts"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "claudeSwitcher.addCurrentAccount", "title": "Claude: Save current account as profile" },
+      { "command": "claudeSwitcher.switchAccount", "title": "Claude: Switch account" },
+      { "command": "claudeSwitcher.refreshUsage", "title": "Claude: Refresh usage limits" },
+      { "command": "claudeSwitcher.login", "title": "Claude: Log in from terminal" },
+      { "command": "claudeSwitcher.browserLogin", "title": "Claude: Authorize in browser (without CLI)" },
+      { "command": "claudeSwitcher.removeAccount", "title": "Claude: Remove account profile" },
+      { "command": "claudeSwitcher.renameAccount", "title": "Claude: Rename account profile" },
+      { "command": "claudeSwitcher.undoSwitch", "title": "Claude: Undo last switch" },
+      { "command": "claudeSwitcher.openPanel", "title": "Claude: Open accounts panel" }
+    ],
+    "configuration": {
+      "title": "Claude Account Switcher",
+      "properties": {
+        "claudeSwitcher.pollIntervalSeconds": {
+          "type": "number",
+          "default": 240,
+          "minimum": 180,
+          "description": "How often to refresh usage limits, in seconds. The endpoint is heavily rate-limited — values below 180s are raised to 180s.",
+          "scope": "window"
+        },
+        "claudeSwitcher.warnThresholdPercent": {
+          "type": "number",
+          "default": 80,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Usage percent at which an account is highlighted as near its limit.",
+          "scope": "window"
+        },
+        "claudeSwitcher.claudeCommand": {
+          "type": "string",
+          "default": "claude",
+          "description": "Command used to invoke the Claude Code CLI. Machine-scoped: cannot be overridden by a workspace's .vscode/settings.json, since this value determines what program gets executed.",
+          "scope": "machine"
+        },
+        "claudeSwitcher.credentialsPath": {
+          "type": "string",
+          "default": "",
+          "description": "Override the path to Claude Code's credentials file (Windows/Linux only; macOS always uses the Keychain). Machine-scoped: cannot be overridden by a workspace's .vscode/settings.json, since this value determines where secrets are read from and written to.",
+          "scope": "machine"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "node esbuild.js --production",
+    "typecheck": "tsc --noEmit",
+    "build:vsix": "npm run package && vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "esbuild-plugin-solid": "^0.6.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "solid-js": "^1.9.0"
+  }
+}
